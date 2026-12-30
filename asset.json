@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "cove-base",
+  "title": "Cove base",
+  "description": "One adjustable rubber wall base for Blender, that covers the joint between a wall and the floor.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/cove-base",
+  "tags": [
+    "building",
+    "dorm",
+    "floor",
+    "modern",
+    "rubber",
+    "trim",
+    "wall"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
