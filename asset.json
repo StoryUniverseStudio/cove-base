@@ -1,24 +1,67 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "cove-base",
   "title": "Cove base",
   "description": "One adjustable rubber wall base for Blender, that covers the joint between a wall and the floor.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/cove-base",
-  "tags": [
-    "building",
-    "dorm",
-    "floor",
-    "modern",
-    "rubber",
-    "trim",
-    "wall"
-  ],
+  "tags": ["building", "dorm", "floor", "modern", "rubber", "trim", "wall"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "cove-base-1220", "name": "Cove base 1220", "offer": {"kind": "node_group", "name": "Cove base"}, "settings": {"Seed": 1}},
+    {
+      "id": "straight-base-1220",
+      "name": "Straight base 1220",
+      "offer": {"kind": "node_group", "name": "Cove base"},
+      "settings": {"Seed": 2, "Toe": 0.0}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Cove base",
+        "kind": "node_group",
+        "file": "Cove base.blend",
+        "settings": [
+          {"name": "Length", "type": "number", "unit": "m", "default": 1.22, "min": 0.02, "max": 30.0},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.1016, "min": 0.03, "max": 0.3},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.003, "min": 0.001, "max": 0.012},
+          {
+            "name": "Toe",
+            "type": "number",
+            "unit": "m",
+            "default": 0.014,
+            "min": 0.0,
+            "max": 0.04,
+            "description": "How far the foot curves out over the floor. 0 makes a straight strip"
+          },
+          {
+            "name": "Loose",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.1,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Places where the glue has let go"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Rubber"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Cove base", "kind": "object", "file": "Cove base.blend"}
+    ]
   }
 }
